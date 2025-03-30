@@ -1,98 +1,109 @@
 'use client'
 
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  
+  // Check if we're on the homepage
+  const isHomePage = pathname === '/'
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <header className="bg-white shadow-md">
+    <header className={`fixed w-full z-50 transition-all duration-300 ${
+      scrolled || !isHomePage ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-transparent'
+    }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <div className="flex-shrink-0 flex items-center">
-              <Link href="/" className="text-2xl font-bold text-gray-800">
-                Andreas Weigend
-              </Link>
-            </div>
+        <div className="flex justify-between items-center h-20">
+          <div className="flex items-center">
+            <Link href="/" className={`text-2xl font-bold ${
+              scrolled || !isHomePage ? 'text-gray-800' : 'text-white'
+            }`}>
+              Andreas Weigend
+            </Link>
           </div>
           
           {/* Desktop navigation */}
-          <nav className="hidden md:ml-6 md:flex md:space-x-8">
-            <Link href="/" className="inline-flex items-center px-1 pt-1 text-gray-600 hover:text-gray-900">
-              Home
-            </Link>
-            <Link href="/about" className="inline-flex items-center px-1 pt-1 text-gray-600 hover:text-gray-900">
-              About
-            </Link>
-            <Link href="/books" className="inline-flex items-center px-1 pt-1 text-gray-600 hover:text-gray-900">
-              Books
-            </Link>
-            <Link href="/speaking" className="inline-flex items-center px-1 pt-1 text-gray-600 hover:text-gray-900">
-              Speaking
-            </Link>
-            <Link href="/contact" className="inline-flex items-center px-1 pt-1 text-gray-600 hover:text-gray-900">
-              Contact
-            </Link>
+          <nav className="hidden md:flex md:space-x-8">
+            {[
+              { name: 'Home', href: '/' },
+              { name: 'About', href: '/about' },
+              { name: 'Books', href: '/books' },
+              { name: 'Speaking', href: '/speaking' },
+              { name: 'Contact', href: '/contact' }
+            ].map((item) => (
+              <Link 
+                key={item.name}
+                href={item.href} 
+                className={`relative px-1 py-2 font-medium transition-colors ${
+                  pathname === item.href 
+                    ? (scrolled || !isHomePage) ? 'text-blue-600' : 'text-white font-semibold' 
+                    : (scrolled || !isHomePage) ? 'text-gray-600 hover:text-gray-900' : 'text-white/80 hover:text-white'
+                } after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full ${
+                  pathname === item.href ? 'after:w-full' : ''
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
           </nav>
           
           {/* Mobile menu button */}
-          <div className="flex items-center md:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
-              aria-expanded="false"
-            >
-              <span className="sr-only">Open main menu</span>
-              {/* Icon for menu */}
-              <svg
-                className={`${isMenuOpen ? 'hidden' : 'block'} h-6 w-6`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-              {/* Icon for closing menu */}
-              <svg
-                className={`${isMenuOpen ? 'block' : 'hidden'} h-6 w-6`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
+          <button 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`md:hidden rounded-md p-2 ${
+              scrolled || !isHomePage ? 'text-gray-600' : 'text-white'
+            }`}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
+              {isMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      {/* Mobile menu */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white shadow-lg">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            {[
+              { name: 'Home', href: '/' },
+              { name: 'About', href: '/about' },
+              { name: 'Books', href: '/books' },
+              { name: 'Speaking', href: '/speaking' },
+              { name: 'Contact', href: '/contact' }
+            ].map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`block px-3 py-2 rounded-md text-base font-medium ${
+                  pathname === item.href
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
           </div>
         </div>
-      </div>
-
-      {/* Mobile menu */}
-      <div className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden`}>
-        <div className="pt-2 pb-3 space-y-1">
-          <Link href="/" className="block pl-3 pr-4 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50">
-            Home
-          </Link>
-          <Link href="/about" className="block pl-3 pr-4 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50">
-            About
-          </Link>
-          <Link href="/books" className="block pl-3 pr-4 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50">
-            Books
-          </Link>
-          <Link href="/speaking" className="block pl-3 pr-4 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50">
-            Speaking
-          </Link>
-          <Link href="/contact" className="block pl-3 pr-4 py-2 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50">
-            Contact
-          </Link>
-        </div>
-      </div>
+      )}
     </header>
   )
 } 

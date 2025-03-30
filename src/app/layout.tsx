@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Andreas Weigend - Data Scientist, Author, Advisor',
-  description: 'Personal website of Andreas Weigend, former Chief Scientist at Amazon, author of "Data for the People"',
+  description: 'Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on data strategy.',
 }
 
 export default function RootLayout({
@@ -18,15 +18,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Footer />
-        </div>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} antialiased text-gray-800 bg-gray-50`}>
+        <Header />
+        <main>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   )
