@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Andreas Weigend - Data Scientist, Author, Advisor',
-  description: 'Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on data strategy.',
+  description: 'Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on AI & data strategy.',
 }
 
 export default function RootLayout({

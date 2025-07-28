@@ -18,7 +18,7 @@ export default function Home() {
                 Data Scientist, Author, Advisor
               </h2>
               <p className="text-xl mb-10 text-blue-50 max-w-lg">
-                Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on data strategy.
+                Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on AI & data strategy.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/about" className="bg-white text-blue-600 px-8 py-3 rounded-full font-medium hover:bg-blue-50 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
