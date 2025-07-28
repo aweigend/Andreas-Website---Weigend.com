@@ -18,7 +18,7 @@ export default function Home() {
                 Data Scientist, Author, Advisor
               </h2>
               <p className="text-xl mb-10 text-blue-50 max-w-lg">
-                Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on AI & data strategy.
+                Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on AI and data strategy.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/about" className="bg-white text-blue-600 px-8 py-3 rounded-full font-medium hover:bg-blue-50 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
@@ -92,7 +92,7 @@ export default function Home() {
               <div className="p-8">
                 <h3 className="text-xl font-bold mb-3 text-gray-900">Speaking</h3>
                 <p className="text-gray-600 mb-6">
-                  Keynotes and workshops on data strategy and digital transformation
+                  Keynotes and workshops on AI and data strategy and digital transformation
                 </p>
                 <Link href="/speaking" className="text-emerald-600 hover:text-emerald-800 font-medium flex items-center">
                   View engagements
@@ -142,7 +142,7 @@ export default function Home() {
                 </svg>
               </div>
               <p className="italic text-gray-700 mb-6 text-lg">
-                "Andreas brings a unique perspective on data strategy that has been invaluable to our organization. His insights have transformed how we approach customer data."
+                "Andreas brings a unique perspective on AI and data strategy that has been invaluable to our organization. His insights have transformed how we approach customer data."
               </p>
               <div className="flex items-center">
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xl">

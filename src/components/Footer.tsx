@@ -11,7 +11,7 @@ export default function Footer() {
               Andreas Weigend
             </Link>
             <p className="text-gray-400 mb-6 max-w-md">
-              Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on data strategy.
+              Former Chief Scientist at Amazon, author of "Data for the People", and advisor to innovative companies on AI and data strategy.
             </p>
             <div className="flex space-x-4">
               <a href="https://twitter.com/aweigend" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">

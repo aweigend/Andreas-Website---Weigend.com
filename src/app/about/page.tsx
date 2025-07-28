@@ -19,7 +19,7 @@ export default function About() {
               Andreas Weigend is an expert in the future of big data, social-mobile technologies, and consumer behavior. He teaches at Stanford University and UC Berkeley, and directs the Social Data Lab.
             </p>
             <p className="text-lg mb-6 text-gray-700 leading-relaxed">
-              As the former Chief Scientist at Amazon, he helped create the company's data strategy and customer-centric culture. He is the author of "Data for the People: How to Make Our Post-Privacy Economy Work for You" (Basic Books, 2017).
+              As the former Chief Scientist at Amazon, he helped create the company's AI and data strategy. He is the author of "Data for the People: How to Make Our Post-Privacy Economy Work for You" (Basic Books, 2017).
             </p>
             <p className="text-lg mb-6 text-gray-700 leading-relaxed">
               Andreas advises innovative startups and major companies including Alibaba, BMW, GE, Hyatt, Lufthansa, MasterCard, Tencent, and the World Economic Forum.
@@ -93,7 +93,7 @@ export default function About() {
                 Amazon.com
               </p>
               <p className="text-gray-700">
-                Led Amazon's data strategy and customer-centric culture development. Responsible for building the data infrastructure and algorithms that power Amazon's recommendations.
+                Led Amazon's AI and data strategy. Responsible for building the data infrastructure and algorithms that power Amazon's recommendations.
               </p>
             </div>
             <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-emerald-600">
