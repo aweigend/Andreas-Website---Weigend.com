@@ -1,10 +1,5 @@
 import React from 'react'
 
-export const metadata = {
-  title: 'Data for the People - Free Download | Andreas Weigend',
-  description: 'Read and download "Data for the People" by Andreas Weigend for free. A comprehensive guide to data strategy and digital transformation.',
-}
-
 export default function EnglishBookPage() {
   return (
     <div className="container mx-auto px-4 py-8">
