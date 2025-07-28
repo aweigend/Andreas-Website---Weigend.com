@@ -28,16 +28,25 @@ export default function Contact() {
     setSubmitError('')
     
     try {
-      // In a real implementation, you would send this data to your backend
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      setSubmitSuccess(true)
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
+      const response = await fetch(`https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
       })
+      
+      if (response.ok) {
+        setSubmitSuccess(true)
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          message: ''
+        })
+      } else {
+        throw new Error('Form submission failed')
+      }
     } catch (error) {
       setSubmitError('There was an error submitting your message. Please try again.')
     } finally {
@@ -84,7 +93,15 @@ export default function Contact() {
                 <>
                   <h2 className="text-2xl font-bold mb-6 text-gray-900">Send a Message</h2>
                   
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form 
+                    onSubmit={handleSubmit} 
+                    action={`https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID}`}
+                    method="POST"
+                    className="space-y-6"
+                  >
+                    {/* Honeypot field for spam protection */}
+                    <input type="text" name="_gotcha" style={{ display: 'none' }} />
+                    
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
