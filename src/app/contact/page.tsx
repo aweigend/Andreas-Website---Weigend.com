@@ -57,7 +57,7 @@ export default function Contact() {
   return (
     <div className="pt-20">
       {/* Hero section */}
-      <section className="bg-gradient-to-r from-blue-600 to-indigo-700 py-20">
+      <section className="bg-gradient-to-r from-book-600 to-book-700 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-white mb-6">Get in Touch</h1>
           <div className="h-1 w-20 bg-white rounded-full mb-8"></div>
@@ -84,7 +84,7 @@ export default function Contact() {
                   </p>
                   <button
                     onClick={() => setSubmitSuccess(false)}
-                    className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+                    className="bg-book-600 text-white px-6 py-3 rounded-lg hover:bg-book-700 transition"
                   >
                     Send Another Message
                   </button>
@@ -113,7 +113,7 @@ export default function Contact() {
                           name="name"
                           value={formData.name}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                           placeholder="Your name"
                           required
                         />
@@ -128,7 +128,7 @@ export default function Contact() {
                           name="email"
                           value={formData.email}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                           placeholder="Your email"
                           required
                         />
@@ -145,7 +145,7 @@ export default function Contact() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                       >
                         <option value="">Select a subject</option>
                         <option value="Speaking Inquiry">Speaking Inquiry</option>
@@ -166,7 +166,7 @@ export default function Contact() {
                         value={formData.message}
                         onChange={handleChange}
                         rows={6}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                         placeholder="Your message"
                         required
                       ></textarea>
@@ -186,7 +186,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className={`w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-1 font-medium ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                      className={`w-full bg-gradient-to-r from-book-600 to-book-600 text-white px-6 py-3 rounded-lg hover:from-book-700 hover:to-book-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-1 font-medium ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                     >
                       {isSubmitting ? (
                         <span className="flex items-center justify-center">
@@ -209,22 +209,22 @@ export default function Contact() {
               <h3 className="text-xl font-bold mb-4 text-gray-900">Contact Information</h3>
               <div className="space-y-4">
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-book-100 flex items-center justify-center mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">Email</p>
-                    <a href="mailto:andreas@weigend.com" className="text-blue-600 hover:text-blue-800">
+                    <a href="mailto:andreas@weigend.com" className="text-book-600 hover:text-book-800">
                       andreas@weigend.com
                     </a>
                   </div>
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-book-100 flex items-center justify-center mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -239,14 +239,14 @@ export default function Contact() {
               </div>
             </div>
             
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-xl border border-blue-100">
+            <div className="bg-gradient-to-r from-book-50 to-book-50 p-8 rounded-xl border border-book-100">
               <h3 className="text-xl font-bold mb-4 text-gray-900">Speaking Inquiries</h3>
               <p className="text-gray-700 mb-4">
                 For speaking engagements, please include event details, date, location, and audience information.
               </p>
               <a 
                 href="mailto:andreas@weigend.com" 
-                className="inline-flex items-center text-blue-600 hover:text-blue-800"
+                className="inline-flex items-center text-book-600 hover:text-book-800"
               >
                   andreas@weigend.com
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">

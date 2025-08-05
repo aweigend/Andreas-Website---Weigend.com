@@ -24,7 +24,7 @@ export default function EnglishBookPage() {
             <a 
               href="/books/data-for-the-people-en.pdf"
               download
-              className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors mb-4"
+              className="inline-block bg-book-600 text-white px-6 py-3 rounded-lg hover:bg-book-700 transition-colors mb-4"
             >
               Download PDF (Free)
             </a>
@@ -44,7 +44,7 @@ export default function EnglishBookPage() {
               <p className="mb-4">Your browser doesn't support PDF viewing.</p>
               <a 
                 href="/books/data-for-the-people.pdf" 
-                className="text-blue-600 underline hover:text-blue-800"
+                className="text-book-600 underline hover:text-book-800"
               >
                 Click here to download the PDF instead
               </a>

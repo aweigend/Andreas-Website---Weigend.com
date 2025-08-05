@@ -48,9 +48,9 @@ export default function Header() {
                 href={item.href} 
                 className={`relative px-1 py-2 font-medium transition-colors ${
                   pathname === item.href 
-                    ? (scrolled || !isHomePage) ? 'text-blue-600' : 'text-white font-semibold' 
+                    ? (scrolled || !isHomePage) ? 'text-book-600' : 'text-white font-semibold' 
                     : (scrolled || !isHomePage) ? 'text-gray-600 hover:text-gray-900' : 'text-white/80 hover:text-white'
-                } after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full ${
+                } after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-book-600 after:transition-all hover:after:w-full ${
                   pathname === item.href ? 'after:w-full' : ''
                 }`}
               >
@@ -93,7 +93,7 @@ export default function Header() {
                 href={item.href}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   pathname === item.href
-                    ? 'bg-blue-50 text-blue-600'
+                    ? 'bg-book-50 text-book-600'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
                 onClick={() => setIsMenuOpen(false)}

@@ -21,9 +21,9 @@ export default function Button({
   const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-full"
   
   const variantStyles = {
-    primary: "bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transform hover:-translate-y-1",
-    secondary: "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 shadow-md hover:shadow-lg transform hover:-translate-y-1",
-    outline: "bg-transparent border-2 border-current text-blue-600 hover:bg-blue-50"
+    primary: "bg-gradient-to-r from-book-600 to-book-600 text-white hover:from-book-700 hover:to-book-700 shadow-md hover:shadow-lg transform hover:-translate-y-1",
+    secondary: "bg-gradient-to-r from-accent-600 to-accent-600 text-white hover:from-accent-700 hover:to-accent-700 shadow-md hover:shadow-lg transform hover:-translate-y-1",
+    outline: "bg-transparent border-2 border-current text-book-600 hover:bg-book-50"
   }
   
   const sizeStyles = {

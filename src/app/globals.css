@@ -3,9 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
+  --foreground-rgb: 31, 41, 55;
+  --background-start-rgb: 254, 252, 232;
   --background-end-rgb: 255, 255, 255;
+  --primary-yellow: 245, 213, 71;
+  --accent-gray: 107, 114, 128;
 }
 
 body {
@@ -19,14 +21,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #fefce8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3B82F6;
+  background: #f5d547;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563EB;
-} 
+  background: #eab308;
+}

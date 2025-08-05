@@ -5,7 +5,7 @@ export default function About() {
   return (
     <div className="pt-20">
       {/* Hero section */}
-      <section className="bg-gradient-to-r from-blue-600 to-indigo-700 py-20">
+      <section className="bg-gradient-to-r from-book-600 to-book-700 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-white mb-6">About Andreas Weigend</h1>
           <div className="h-1 w-20 bg-white rounded-full mb-8"></div>
@@ -43,7 +43,7 @@ export default function About() {
         
         <section id="education" className="mb-16 bg-gray-50 p-8 rounded-xl">
           <h2 className="text-2xl font-bold mb-8 flex items-center text-gray-900">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path d="M12 14l9-5-9-5-9 5 9 5z" />
               <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
@@ -52,7 +52,7 @@ export default function About() {
           </h2>
           <div className="space-y-6">
             <div className="flex items-start bg-white p-6 rounded-lg shadow-sm">
-              <div className="flex-shrink-0 h-12 w-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 mr-4">
+              <div className="flex-shrink-0 h-12 w-12 flex items-center justify-center rounded-full bg-book-100 text-book-600 mr-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
@@ -63,7 +63,7 @@ export default function About() {
               </div>
             </div>
             <div className="flex items-start bg-white p-6 rounded-lg shadow-sm">
-              <div className="flex-shrink-0 h-12 w-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 mr-4">
+              <div className="flex-shrink-0 h-12 w-12 flex items-center justify-center rounded-full bg-book-100 text-book-600 mr-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
@@ -78,13 +78,13 @@ export default function About() {
         
         <section id="experience" className="mb-16">
           <h2 className="text-2xl font-bold mb-8 flex items-center text-gray-900">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             Professional Experience
           </h2>
           <div className="space-y-8">
-            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-emerald-600">
+            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-book-600">
               <h3 className="text-xl font-semibold mb-2 text-gray-900">Chief Scientist</h3>
               <p className="text-gray-600 mb-4 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -96,7 +96,7 @@ export default function About() {
                 Led Amazon's AI and data strategy. Responsible for building the data infrastructure and algorithms that power Amazon's recommendations.
               </p>
             </div>
-            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-emerald-600">
+            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-book-600">
               <h3 className="text-xl font-semibold mb-2 text-gray-900">Founder and Director</h3>
               <p className="text-gray-600 mb-4 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -108,7 +108,7 @@ export default function About() {
                 Founded the Social Data Lab to help organizations understand and leverage the social data revolution.
               </p>
             </div>
-            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-emerald-600">
+            <div className="bg-white p-8 rounded-xl shadow-md border-l-4 border-book-600">
               <h3 className="text-xl font-semibold mb-2 text-gray-900">Teaching</h3>
               <p className="text-gray-600 mb-4 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
