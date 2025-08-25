@@ -7,12 +7,20 @@ const redis = createClient({
 })
 
 // Connect to Redis (for serverless, we'll connect on each operation)
-let isConnected = false
-
 async function ensureConnected() {
-  if (!isConnected) {
-    await redis.connect()
-    isConnected = true
+  try {
+    // For serverless, always check if we can ping
+    // If ping fails, the connection is dead and we need to reconnect
+    await redis.ping()
+  } catch (error) {
+    // Connection is dead, reconnect
+    console.log('[REDIS] Reconnecting to Redis...')
+    try {
+      await redis.connect()
+    } catch (connectError) {
+      console.error('[REDIS] Failed to connect:', connectError)
+      throw connectError
+    }
   }
 }
 
@@ -37,13 +45,17 @@ const DEFAULT_REDIRECTS: Redirect[] = [
 
 export async function getRedirects(): Promise<Redirect[]> {
   try {
+    console.log('[REDIS] Getting redirects...')
     await ensureConnected()
     
     // Try to get redirects from Vercel Redis
+    console.log('[REDIS] Fetching from key:', REDIRECTS_KEY)
     const redirectsJson = await redis.get(REDIRECTS_KEY)
+    console.log('[REDIS] Raw response:', redirectsJson)
     
     if (redirectsJson) {
       const redirects = JSON.parse(redirectsJson.toString())
+      console.log('[REDIS] Parsed redirects:', redirects)
       if (Array.isArray(redirects)) {
         return redirects
       }
@@ -51,10 +63,11 @@ export async function getRedirects(): Promise<Redirect[]> {
     
     // If no redirects found, return empty array (don't auto-initialize)
     // This allows users to delete all redirects if they want
+    console.log('[REDIS] No redirects found, returning empty array')
     return []
     
   } catch (error) {
-    console.error('Failed to get redirects from Redis:', error)
+    console.error('[REDIS] Failed to get redirects from Redis:', error)
     // Fallback to empty array if Redis fails
     return []
   }
