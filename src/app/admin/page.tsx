@@ -13,8 +13,8 @@ interface Redirect {
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
-  const [loginAttempts, setLoginAttempts] = useState(0)
-  const [isBlocked, setIsBlocked] = useState(false)
+  const [loginError, setLoginError] = useState('')
+  const [isLoading, setIsLoading] = useState(true)
   const [redirects, setRedirects] = useState<Redirect[]>([])
   const [newPath, setNewPath] = useState('')
   const [newUrl, setNewUrl] = useState('')
@@ -22,30 +22,23 @@ export default function AdminPage() {
   const [success, setSuccess] = useState('')
 
   useEffect(() => {
-    // Check if user is blocked
-    const blockTime = localStorage.getItem('adminBlockTime')
-    const attempts = localStorage.getItem('adminAttempts')
-    
-    if (blockTime) {
-      const blockTimestamp = parseInt(blockTime)
-      const oneHourAgo = Date.now() - (60 * 60 * 1000)
-      
-      if (blockTimestamp > oneHourAgo) {
-        setIsBlocked(true)
-        setLoginAttempts(5)
-      } else {
-        localStorage.removeItem('adminBlockTime')
-        localStorage.removeItem('adminAttempts')
-      }
-    }
-    
-    if (attempts) {
-      setLoginAttempts(parseInt(attempts))
-    }
-
-    // Load existing redirects
-    loadRedirects()
+    // Check authentication status on page load
+    checkAuthStatus()
   }, [])
+
+  const checkAuthStatus = async () => {
+    try {
+      const response = await fetch('/api/auth')
+      if (response.ok) {
+        setIsAuthenticated(true)
+        loadRedirects()
+      }
+    } catch (error) {
+      console.error('Auth check failed:', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   const loadRedirects = async () => {
     try {
@@ -59,34 +52,44 @@ export default function AdminPage() {
     }
   }
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
+    setLoginError('')
+    setIsLoading(true)
 
-    if (isBlocked) {
-      setError('Too many failed attempts. Please wait 1 hour.')
-      return
-    }
+    try {
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ password }),
+      })
 
-    if (password === 'Andreas') {
-      setIsAuthenticated(true)
-      localStorage.removeItem('adminAttempts')
-      localStorage.removeItem('adminBlockTime')
-      setLoginAttempts(0)
-    } else {
-      const newAttempts = loginAttempts + 1
-      setLoginAttempts(newAttempts)
-      localStorage.setItem('adminAttempts', newAttempts.toString())
-      
-      if (newAttempts >= 5) {
-        setIsBlocked(true)
-        localStorage.setItem('adminBlockTime', Date.now().toString())
-        setError('Too many failed attempts. Access blocked for 1 hour.')
+      const data = await response.json()
+
+      if (response.ok) {
+        setIsAuthenticated(true)
+        loadRedirects()
       } else {
-        setError(`Incorrect password. ${5 - newAttempts} attempts remaining.`)
+        setLoginError(data.error || 'Login failed')
       }
+    } catch (error) {
+      setLoginError('Network error. Please try again.')
+    } finally {
+      setIsLoading(false)
+      setPassword('')
     }
-    setPassword('')
+  }
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth', { method: 'DELETE' })
+      setIsAuthenticated(false)
+      setRedirects([])
+    } catch (error) {
+      console.error('Logout failed:', error)
+    }
   }
 
   const handleAddRedirect = async (e: React.FormEvent) => {
@@ -146,6 +149,17 @@ export default function AdminPage() {
     }
   }
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-2 text-gray-600">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
@@ -169,27 +183,25 @@ export default function AdminPage() {
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                disabled={isBlocked}
+                disabled={isLoading}
               />
             </div>
             
-            {error && (
-              <div className="text-red-600 text-sm text-center">{error}</div>
+            {loginError && (
+              <div className="text-red-600 text-sm text-center">{loginError}</div>
             )}
             
             <div>
               <button
                 type="submit"
-                disabled={isBlocked}
+                disabled={isLoading}
                 className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed"
               >
-                {isBlocked ? 'Blocked for 1 hour' : 'Sign in'}
+                {isLoading ? 'Signing in...' : 'Sign in'}
               </button>
             </div>
             
-            <div className="text-center text-sm text-gray-500">
-              Attempts: {loginAttempts}/5
-            </div>
+
           </form>
         </div>
       </div>
@@ -203,7 +215,7 @@ export default function AdminPage() {
           <div className="px-6 py-4 border-b border-gray-200">
             <h1 className="text-2xl font-bold text-gray-900">Redirect Manager</h1>
             <button
-              onClick={() => setIsAuthenticated(false)}
+              onClick={handleLogout}
               className="mt-2 text-sm text-red-600 hover:text-red-800"
             >
               Logout

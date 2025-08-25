@@ -1,6 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readFileSync, writeFileSync, existsSync } from 'fs'
 import { join } from 'path'
+import { verifySecureToken } from '../../../lib/security'
+import { getClientIP } from '../../../lib/utils'
+
+function isAuthenticated(request: NextRequest): boolean {
+  try {
+    const authCookie = request.cookies.get('admin-auth')?.value
+    const clientIP = getClientIP(request)
+    
+    if (!authCookie) {
+      return false
+    }
+    
+    // Verify the enhanced auth token
+    const decoded = Buffer.from(authCookie, 'base64url').toString()
+    const [token, tokenIP] = decoded.split(':')
+    
+    // Check if token is valid and from same IP
+    return verifySecureToken(token) && tokenIP === clientIP
+  } catch (error) {
+    return false
+  }
+}
 
 interface Redirect {
   id: string
@@ -32,8 +54,12 @@ function saveRedirects(redirects: Redirect[]) {
   }
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    if (!isAuthenticated(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    
     const redirects = getRedirects()
     return NextResponse.json({ redirects })
   } catch (error) {
@@ -43,6 +69,10 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!isAuthenticated(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    
     const { path, url } = await request.json()
 
     if (!path || !url) {
@@ -88,6 +118,10 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    if (!isAuthenticated(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    
     const { searchParams } = new URL(request.url)
     const id = searchParams.get('id')
 

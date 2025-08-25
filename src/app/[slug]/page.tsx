@@ -23,9 +23,10 @@ function getRedirects(): Redirect[] {
   return []
 }
 
-export default function DynamicRedirectPage({ params }: { params: { slug: string } }) {
+export default async function DynamicRedirectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const redirects = getRedirects()
-  const matchingRedirect = redirects.find(r => r.path === params.slug)
+  const matchingRedirect = redirects.find(r => r.path === slug)
   
   if (matchingRedirect) {
     redirect(matchingRedirect.url)
