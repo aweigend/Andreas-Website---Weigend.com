@@ -1,5 +1,20 @@
 User-agent: *
 Allow: /
 
-# Hide admin from search engines
+# Block all admin and security-related paths from search engines
 Disallow: /admin
+Disallow: /admin/
+Disallow: /admin/*
+Disallow: /api/auth
+Disallow: /api/auth/
+Disallow: /api/auth/*
+Disallow: /api/redirects
+Disallow: /api/redirects/
+Disallow: /api/redirects/*
+
+# Block common admin path variations
+Disallow: /login
+Disallow: /dashboard
+Disallow: /control
+Disallow: /manage
+Disallow: /secure
