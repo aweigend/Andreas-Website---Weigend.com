@@ -1,5 +1,5 @@
-// Vercel-compatible redirect storage using environment variables
-// Since Vercel serverless functions don't have persistent file system access
+// Permanent redirect storage using Vercel KV
+import { kv } from '@vercel/kv'
 
 interface Redirect {
   id: string
@@ -8,17 +8,10 @@ interface Redirect {
   createdAt: string
 }
 
-// For production, we'll need to use a different approach
-// Option 1: Use a simple JSON storage in memory (resets on deploy)
-// Option 2: Use Vercel KV or another database
-// Option 3: Use GitHub API to update a JSON file in the repo
+const REDIRECTS_KEY = 'admin_redirects'
 
-let redirectsCache: Redirect[] = []
-let cacheInitialized = false
-
-// Initialize with some default redirects if needed
+// Default redirects to initialize with
 const DEFAULT_REDIRECTS: Redirect[] = [
-  // Zoom redirect that was deleted - recreate it programmatically
   {
     id: 'zoom-redirect',
     path: 'zoom',
@@ -27,41 +20,39 @@ const DEFAULT_REDIRECTS: Redirect[] = [
   }
 ]
 
-export function getRedirects(): Redirect[] {
-  if (!cacheInitialized) {
-    // Load from environment variable if available (JSON string)
-    const envRedirects = process.env.ADMIN_REDIRECTS
-    if (envRedirects) {
-      try {
-        redirectsCache = JSON.parse(envRedirects)
-      } catch (error) {
-        console.error('Failed to parse ADMIN_REDIRECTS:', error)
-        redirectsCache = [...DEFAULT_REDIRECTS]
-      }
-    } else {
-      redirectsCache = [...DEFAULT_REDIRECTS]
+export async function getRedirects(): Promise<Redirect[]> {
+  try {
+    // Try to get redirects from Vercel KV
+    const redirects = await kv.get<Redirect[]>(REDIRECTS_KEY)
+    
+    if (redirects && Array.isArray(redirects)) {
+      return redirects
     }
-    cacheInitialized = true
+    
+    // If no redirects found, initialize with defaults
+    await kv.set(REDIRECTS_KEY, DEFAULT_REDIRECTS)
+    return DEFAULT_REDIRECTS
+    
+  } catch (error) {
+    console.error('Failed to get redirects from KV:', error)
+    // Fallback to defaults if KV fails
+    return DEFAULT_REDIRECTS
   }
-  
-  return redirectsCache
 }
 
-export function saveRedirects(redirects: Redirect[]): void {
-  // Update the in-memory cache
-  redirectsCache = redirects
-  
-  // Log for admin to manually update environment variable if needed
-  console.log('Redirects updated. To persist across deployments, update ADMIN_REDIRECTS environment variable with:', JSON.stringify(redirects))
-  
-  // Note: In a production setup, you might want to:
-  // 1. Use Vercel KV database
-  // 2. Use a proper database like Supabase/PlanetScale
-  // 3. Use GitHub API to commit changes back to repo
+export async function saveRedirects(redirects: Redirect[]): Promise<void> {
+  try {
+    // Save to Vercel KV - this persists across deployments!
+    await kv.set(REDIRECTS_KEY, redirects)
+    console.log('Redirects saved permanently to Vercel KV')
+  } catch (error) {
+    console.error('Failed to save redirects to KV:', error)
+    throw new Error('Failed to save redirects')
+  }
 }
 
-export function addRedirect(path: string, url: string): Redirect {
-  const redirects = getRedirects()
+export async function addRedirect(path: string, url: string): Promise<Redirect> {
+  const redirects = await getRedirects()
   
   // Check if path already exists
   if (redirects.some(r => r.path === path)) {
@@ -76,19 +67,19 @@ export function addRedirect(path: string, url: string): Redirect {
   }
   
   redirects.push(newRedirect)
-  saveRedirects(redirects)
+  await saveRedirects(redirects)
   
   return newRedirect
 }
 
-export function deleteRedirect(id: string): boolean {
-  const redirects = getRedirects()
+export async function deleteRedirect(id: string): Promise<boolean> {
+  const redirects = await getRedirects()
   const filteredRedirects = redirects.filter(r => r.id !== id)
   
   if (filteredRedirects.length === redirects.length) {
     return false // Not found
   }
   
-  saveRedirects(filteredRedirects)
+  await saveRedirects(filteredRedirects)
   return true
 }

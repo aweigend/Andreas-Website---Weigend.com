@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     
-    const redirects = getRedirects()
+    const redirects = await getRedirects()
     return NextResponse.json({ redirects })
   } catch (error) {
     return NextResponse.json({ error: 'Failed to get redirects' }, { status: 500 })
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid URL' }, { status: 400 })
     }
 
-    const newRedirect = addRedirect(cleanPath, url)
+    const newRedirect = await addRedirect(cleanPath, url)
     return NextResponse.json({ redirect: newRedirect })
     
   } catch (error) {
@@ -86,7 +86,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'ID is required' }, { status: 400 })
     }
 
-    const success = deleteRedirect(id)
+    const success = await deleteRedirect(id)
     
     if (!success) {
       return NextResponse.json({ error: 'Redirect not found' }, { status: 404 })

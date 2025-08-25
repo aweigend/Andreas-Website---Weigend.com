@@ -6,7 +6,7 @@ export default async function DynamicRedirectPage({ params }: { params: Promise<
   const { slug } = await params
   
   try {
-    const redirects = getRedirects()
+    const redirects = await getRedirects()
     const matchingRedirect = redirects.find(r => r.path === slug)
     
     if (matchingRedirect) {
