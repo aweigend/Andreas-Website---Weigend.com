@@ -29,8 +29,14 @@ export default function AdminLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      {children}
-    </>
+    <html lang="en" className="scroll-smooth">
+      <body className="font-sans antialiased text-gray-800 bg-gray-50">
+        {/* No Header/Footer - Admin is completely separate */}
+        <main>
+          {children}
+        </main>
+        {/* No analytics on admin pages for privacy */}
+      </body>
+    </html>
   )
 }
