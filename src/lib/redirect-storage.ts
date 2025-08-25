@@ -1,5 +1,20 @@
-// Permanent redirect storage using Vercel KV
-import { kv } from '@vercel/kv'
+// Permanent redirect storage using Vercel Redis (node-redis)
+import { createClient } from 'redis'
+
+// Initialize Redis connection
+const redis = createClient({
+  url: process.env.REDIS_URL
+})
+
+// Connect to Redis (for serverless, we'll connect on each operation)
+let isConnected = false
+
+async function ensureConnected() {
+  if (!isConnected) {
+    await redis.connect()
+    isConnected = true
+  }
+}
 
 interface Redirect {
   id: string
@@ -22,11 +37,16 @@ const DEFAULT_REDIRECTS: Redirect[] = [
 
 export async function getRedirects(): Promise<Redirect[]> {
   try {
-    // Try to get redirects from Vercel KV
-    const redirects = await kv.get<Redirect[]>(REDIRECTS_KEY)
+    await ensureConnected()
     
-    if (redirects && Array.isArray(redirects)) {
-      return redirects
+    // Try to get redirects from Vercel Redis
+    const redirectsJson = await redis.get(REDIRECTS_KEY)
+    
+    if (redirectsJson) {
+      const redirects = JSON.parse(redirectsJson.toString())
+      if (Array.isArray(redirects)) {
+        return redirects
+      }
     }
     
     // If no redirects found, return empty array (don't auto-initialize)
@@ -34,19 +54,21 @@ export async function getRedirects(): Promise<Redirect[]> {
     return []
     
   } catch (error) {
-    console.error('Failed to get redirects from KV:', error)
-    // Fallback to empty array if KV fails
+    console.error('Failed to get redirects from Redis:', error)
+    // Fallback to empty array if Redis fails
     return []
   }
 }
 
 export async function saveRedirects(redirects: Redirect[]): Promise<void> {
   try {
-    // Save to Vercel KV - this persists across deployments!
-    await kv.set(REDIRECTS_KEY, redirects)
-    console.log('Redirects saved permanently to Vercel KV')
+    await ensureConnected()
+    
+    // Save to Vercel Redis - this persists across deployments!
+    await redis.set(REDIRECTS_KEY, JSON.stringify(redirects))
+    console.log('Redirects saved permanently to Vercel Redis')
   } catch (error) {
-    console.error('Failed to save redirects to KV:', error)
+    console.error('Failed to save redirects to Redis:', error)
     throw new Error('Failed to save redirects')
   }
 }
@@ -72,14 +94,16 @@ export async function addRedirect(path: string, url: string): Promise<Redirect> 
   return newRedirect
 }
 
-// Function to initialize with default redirects (call this once after KV setup)
+// Function to initialize with default redirects (call this once after Redis setup)
 export async function initializeDefaultRedirects(): Promise<void> {
   try {
-    const existingRedirects = await kv.get<Redirect[]>(REDIRECTS_KEY)
+    await ensureConnected()
+    
+    const existingRedirectsJson = await redis.get(REDIRECTS_KEY)
     
     // Only initialize if no redirects exist yet
-    if (!existingRedirects || !Array.isArray(existingRedirects) || existingRedirects.length === 0) {
-      await kv.set(REDIRECTS_KEY, DEFAULT_REDIRECTS)
+    if (!existingRedirectsJson) {
+      await redis.set(REDIRECTS_KEY, JSON.stringify(DEFAULT_REDIRECTS))
       console.log('Initialized with default redirects')
     }
   } catch (error) {
