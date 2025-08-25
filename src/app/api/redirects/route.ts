@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifySecureToken } from '../../../lib/security'
 import { getClientIP } from '../../../lib/utils'
-import { getRedirects, addRedirect, deleteRedirect } from '../../../lib/redirect-storage'
+import { getRedirects, addRedirect, deleteRedirect, initializeDefaultRedirects } from '../../../lib/redirect-storage'
 
 function isAuthenticated(request: NextRequest): boolean {
   try {
@@ -30,6 +30,9 @@ export async function GET(request: NextRequest) {
     if (!isAuthenticated(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    
+    // Initialize defaults on first access if needed
+    await initializeDefaultRedirects()
     
     const redirects = await getRedirects()
     return NextResponse.json({ redirects })

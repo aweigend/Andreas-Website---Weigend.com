@@ -29,14 +29,14 @@ export async function getRedirects(): Promise<Redirect[]> {
       return redirects
     }
     
-    // If no redirects found, initialize with defaults
-    await kv.set(REDIRECTS_KEY, DEFAULT_REDIRECTS)
-    return DEFAULT_REDIRECTS
+    // If no redirects found, return empty array (don't auto-initialize)
+    // This allows users to delete all redirects if they want
+    return []
     
   } catch (error) {
     console.error('Failed to get redirects from KV:', error)
-    // Fallback to defaults if KV fails
-    return DEFAULT_REDIRECTS
+    // Fallback to empty array if KV fails
+    return []
   }
 }
 
@@ -70,6 +70,21 @@ export async function addRedirect(path: string, url: string): Promise<Redirect> 
   await saveRedirects(redirects)
   
   return newRedirect
+}
+
+// Function to initialize with default redirects (call this once after KV setup)
+export async function initializeDefaultRedirects(): Promise<void> {
+  try {
+    const existingRedirects = await kv.get<Redirect[]>(REDIRECTS_KEY)
+    
+    // Only initialize if no redirects exist yet
+    if (!existingRedirects || !Array.isArray(existingRedirects) || existingRedirects.length === 0) {
+      await kv.set(REDIRECTS_KEY, DEFAULT_REDIRECTS)
+      console.log('Initialized with default redirects')
+    }
+  } catch (error) {
+    console.error('Failed to initialize default redirects:', error)
+  }
 }
 
 export async function deleteRedirect(id: string): Promise<boolean> {
