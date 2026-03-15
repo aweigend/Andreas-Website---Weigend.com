@@ -4,42 +4,52 @@ import type { NextRequest } from 'next/server'
 export function middleware(request: NextRequest) {
   const response = NextResponse.next()
 
-  // Add security headers for admin routes
+  // --- Global security headers (all routes) ---
+  response.headers.set('X-Frame-Options', 'DENY')
+  response.headers.set('X-Content-Type-Options', 'nosniff')
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  response.headers.set(
+    'Strict-Transport-Security',
+    'max-age=63072000; includeSubDomains; preload'
+  )
+  response.headers.set(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https:",
+      "font-src 'self'",
+      "connect-src 'self' https://formspree.io https://va.vercel-scripts.com",
+      "frame-ancestors 'none'",
+      "base-uri 'self'",
+      "form-action 'self' https://formspree.io",
+    ].join('; ')
+  )
+
+  // --- Additional admin route headers ---
   if (request.nextUrl.pathname.startsWith('/admin')) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet, noimageindex')
     response.headers.set('Cache-Control', 'no-cache, no-store, must-revalidate')
     response.headers.set('Pragma', 'no-cache')
     response.headers.set('Expires', '0')
     response.headers.set('Referrer-Policy', 'no-referrer')
-    response.headers.set('X-Frame-Options', 'DENY')
-    response.headers.set('X-Content-Type-Options', 'nosniff')
-    response.headers.set('X-XSS-Protection', '1; mode=block')
   }
 
-  // Block common crawling attempts for admin paths
+  // Block bots from admin routes
   const userAgent = request.headers.get('user-agent')?.toLowerCase() || ''
   const suspiciousBots = [
     'googlebot', 'bingbot', 'slurp', 'duckduckbot', 'baiduspider',
     'yandexbot', 'facebookexternalhit', 'twitterbot', 'linkedinbot',
-    'whatsapp', 'telegram', 'crawler', 'spider', 'bot'
+    'whatsapp', 'telegram', 'crawler', 'spider', 'bot',
   ]
 
-  if (request.nextUrl.pathname.startsWith('/admin') && 
-      suspiciousBots.some(bot => userAgent.includes(bot))) {
-    // Return 404 for bots trying to access admin
+  if (
+    request.nextUrl.pathname.startsWith('/admin') &&
+    suspiciousBots.some((bot) => userAgent.includes(bot))
+  ) {
     return new NextResponse('Not Found', { status: 404 })
-  }
-
-  // Additional protection: Block requests with suspicious referrers
-  const referer = request.headers.get('referer')
-  if (request.nextUrl.pathname.startsWith('/admin') && referer) {
-    const refererHost = new URL(referer).hostname
-    const currentHost = request.nextUrl.hostname
-    
-    // Only allow same-origin requests to admin
-    if (refererHost !== currentHost) {
-      return new NextResponse('Forbidden', { status: 403 })
-    }
   }
 
   return response
@@ -47,8 +57,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/admin/:path*',
-    '/api/auth/:path*',
-    '/api/redirects/:path*'
-  ]
+    '/((?!_next/static|_next/image|favicon.ico).*)',
+  ],
 }

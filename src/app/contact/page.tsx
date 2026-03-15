@@ -116,6 +116,7 @@ export default function Contact() {
                           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                           placeholder="Your name"
                           required
+                          maxLength={100}
                         />
                       </div>
                       <div>
@@ -131,6 +132,7 @@ export default function Contact() {
                           className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                           placeholder="Your email"
                           required
+                          maxLength={254}
                         />
                       </div>
                     </div>
@@ -169,6 +171,7 @@ export default function Contact() {
                         className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-book-500 focus:border-book-500 transition"
                         placeholder="Your message"
                         required
+                        maxLength={5000}
                       ></textarea>
                     </div>
                     

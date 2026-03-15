@@ -1,6 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-book-50: #fefce8;
+  --color-book-100: #fef9c3;
+  --color-book-200: #fef08a;
+  --color-book-300: #fde047;
+  --color-book-400: #facc15;
+  --color-book-500: #f5d547;
+  --color-book-600: #eab308;
+  --color-book-700: #ca8a04;
+  --color-book-800: #a16207;
+  --color-book-900: #854d0e;
+
+  --color-accent-50: #f9fafb;
+  --color-accent-100: #f3f4f6;
+  --color-accent-200: #e5e7eb;
+  --color-accent-300: #d1d5db;
+  --color-accent-400: #9ca3af;
+  --color-accent-500: #6b7280;
+  --color-accent-600: #4b5563;
+  --color-accent-700: #374151;
+  --color-accent-800: #1f2937;
+  --color-accent-900: #111827;
+}
 
 :root {
   --foreground-rgb: 31, 41, 55;
