@@ -19,6 +19,45 @@ export default function Speaking() {
         <section className="mb-20">
           <h2 className="text-2xl font-bold mb-10 flex items-center text-gray-900">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Watch Andreas Speak
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <div className="relative w-full rounded-xl overflow-hidden shadow-xl" style={{ paddingTop: '56.25%' }}>
+                <iframe
+                  className="absolute top-0 left-0 w-full h-full"
+                  src="https://www.youtube.com/embed/Ac3qnMosc8c"
+                  title="Sibos 2019: Data for the People and People for the Data (Innotribe)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="text-gray-600 mt-4">
+                Sibos 2019: &ldquo;Data for the People and People for the Data&rdquo; (Innotribe)
+              </p>
+            </div>
+            <div>
+              <div className="relative w-full rounded-xl overflow-hidden shadow-xl" style={{ paddingTop: '56.25%' }}>
+                <iframe
+                  className="absolute top-0 left-0 w-full h-full"
+                  src="https://www.youtube.com/embed/mupTR-lnQfU"
+                  title="Data for the People | Andreas Weigend | Talks at Google"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="text-gray-600 mt-4">
+                &ldquo;Data for the People&rdquo; — Talks at Google
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-20">
+          <h2 className="text-2xl font-bold mb-10 flex items-center text-gray-900">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
             </svg>
             Speaking Topics
@@ -73,7 +112,7 @@ export default function Speaking() {
             </div>
           </div>
         </section>
-        
+
         <section className="mb-20">
           <h2 className="text-2xl font-bold mb-10 flex items-center text-gray-900">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mr-3 text-book-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">

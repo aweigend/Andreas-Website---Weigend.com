@@ -24,6 +24,9 @@ export default function About() {
             <p className="text-lg mb-6 text-gray-700 leading-relaxed">
               Andreas advises innovative startups and major companies including Alibaba, BMW, GE, Hyatt, Lufthansa, MasterCard, Tencent, and the World Economic Forum.
             </p>
+            <p className="text-lg mb-6 text-gray-700 leading-relaxed">
+              He is a Limited Partner in Founders Fund, the venture capital firm known for early, major positions in companies including Facebook, Airbnb, Palantir, and SpaceX.
+            </p>
           </div>
           <div>
             <div className="relative w-full h-96 rounded-xl overflow-hidden shadow-xl">
@@ -144,4 +147,4 @@ export default function About() {
       </div>
     </div>
   )
-} 
+}
